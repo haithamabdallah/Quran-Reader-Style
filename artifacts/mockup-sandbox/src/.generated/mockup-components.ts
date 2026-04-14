@@ -2,5 +2,9 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/quran-reader/QuranReader.tsx": () => import("../components/mockups/quran-reader/QuranReader.tsx"),
-  "./components/mockups/quran-reader/QuranReaderV2.tsx": () => import("../components/mockups/quran-reader/QuranReaderV2.tsx")
+  "./components/mockups/quran-reader/QuranReaderV2.tsx": () => import("../components/mockups/quran-reader/QuranReaderV2.tsx"),
+  "./components/mockups/quran-reader/QuranV3_Ambient.tsx": () => import("../components/mockups/quran-reader/QuranV3_Ambient.tsx"),
+  "./components/mockups/quran-reader/QuranV3_Dashboard.tsx": () => import("../components/mockups/quran-reader/QuranV3_Dashboard.tsx"),
+  "./components/mockups/quran-reader/QuranV3_Mushaf.tsx": () => import("../components/mockups/quran-reader/QuranV3_Mushaf.tsx"),
+  "./components/mockups/quran-reader/QuranV3_WordByWord.tsx": () => import("../components/mockups/quran-reader/QuranV3_WordByWord.tsx")
 };
