@@ -169,7 +169,7 @@ export function QuranReader() {
   const cardBg = darkMode ? "bg-[#211f19]" : "bg-white";
   const border = darkMode ? "border-[#2d2a20]" : "border-[#e0d8c8]";
   const text = darkMode ? "text-[#e8e0cc]" : "text-[#2a2416]";
-  const muted = darkMode ? "text-[#8a8070]" : "text-[#9a8e78]";
+  const dim = darkMode ? "text-[#8a8070]" : "text-[#9a8e78]";
   const accent = "text-[#c9a84c]";
   const accentBg = darkMode ? "bg-[#c9a84c]/10" : "bg-[#c9a84c]/8";
   const accentBorder = "border-[#c9a84c]/30";
@@ -236,7 +236,7 @@ export function QuranReader() {
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className={`w-8 h-8 rounded-lg flex items-center justify-center ${muted} hover:${text} transition-colors`}
+            className={`w-8 h-8 rounded-lg flex items-center justify-center ${dim} hover:${text} transition-colors`}
           >
             <X className="w-4 h-4" />
           </button>
@@ -244,9 +244,9 @@ export function QuranReader() {
 
         <div className={`p-4 border-b ${border}`}>
           <div className={`flex items-center gap-2 px-3 py-2 rounded-xl ${cardBg} border ${border}`}>
-            <Search className={`w-4 h-4 ${muted}`} />
+            <Search className={`w-4 h-4 ${dim}`} />
             <input
-              className={`flex-1 bg-transparent text-sm ${text} placeholder:${muted} outline-none`}
+              className={`flex-1 bg-transparent text-sm ${text} placeholder:${dim} outline-none`}
               placeholder="Search surahs..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -276,7 +276,7 @@ export function QuranReader() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className={`text-sm font-medium ${text}`}>{surah.name}</div>
-                <div className={`text-xs ${muted} mt-0.5`}>{surah.meaning} · {surah.verses} verses</div>
+                <div className={`text-xs ${dim} mt-0.5`}>{surah.meaning} · {surah.verses} verses</div>
               </div>
               <div className={`text-lg font-['Amiri'] ${accent} flex-shrink-0`}>{surah.arabic}</div>
             </button>
@@ -293,14 +293,14 @@ export function QuranReader() {
             <span className={`font-semibold text-sm ${text}`}>Display Settings</span>
             <button
               onClick={() => setSettingsOpen(false)}
-              className={`w-8 h-8 rounded-lg flex items-center justify-center ${muted} hover:${text} transition-colors`}
+              className={`w-8 h-8 rounded-lg flex items-center justify-center ${dim} hover:${text} transition-colors`}
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           <div className="p-5 space-y-6">
             <div>
-              <label className={`text-xs uppercase tracking-widest font-semibold ${muted} mb-3 block`}>Arabic Font Size</label>
+              <label className={`text-xs uppercase tracking-widest font-semibold ${dim} mb-3 block`}>Arabic Font Size</label>
               <div className="grid grid-cols-4 gap-2">
                 {(["sm", "md", "lg", "xl"] as const).map((s) => (
                   <button
@@ -309,7 +309,7 @@ export function QuranReader() {
                     className={`py-2 rounded-lg text-xs font-semibold uppercase tracking-wide transition-all ${
                       fontSize === s
                         ? "bg-[#c9a84c] text-[#0f0e0b]"
-                        : `${cardBg} ${muted} hover:${text} border ${border}`
+                        : `${cardBg} ${dim} hover:${text} border ${border}`
                     }`}
                   >
                     {s.toUpperCase()}
@@ -319,7 +319,7 @@ export function QuranReader() {
             </div>
 
             <div className={`border-t ${border} pt-5`}>
-              <label className={`text-xs uppercase tracking-widest font-semibold ${muted} mb-3 block`}>Show</label>
+              <label className={`text-xs uppercase tracking-widest font-semibold ${dim} mb-3 block`}>Show</label>
               <div className="space-y-3">
                 <label className="flex items-center justify-between cursor-pointer">
                   <span className={`text-sm ${text}`}>Translation</span>
@@ -347,12 +347,12 @@ export function QuranReader() {
             </div>
 
             <div className={`border-t ${border} pt-5`}>
-              <label className={`text-xs uppercase tracking-widest font-semibold ${muted} mb-3 block`}>Theme</label>
+              <label className={`text-xs uppercase tracking-widest font-semibold ${dim} mb-3 block`}>Theme</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setDarkMode(true)}
                   className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-                    darkMode ? "bg-[#c9a84c] text-[#0f0e0b]" : `${cardBg} ${muted} border ${border}`
+                    darkMode ? "bg-[#c9a84c] text-[#0f0e0b]" : `${cardBg} ${dim} border ${border}`
                   }`}
                 >
                   <Moon className="w-3.5 h-3.5" /> Night
@@ -360,7 +360,7 @@ export function QuranReader() {
                 <button
                   onClick={() => setDarkMode(false)}
                   className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-                    !darkMode ? "bg-[#c9a84c] text-[#0f0e0b]" : `${cardBg} ${muted} border ${border}`
+                    !darkMode ? "bg-[#c9a84c] text-[#0f0e0b]" : `${cardBg} ${dim} border ${border}`
                   }`}
                 >
                   <Sun className="w-3.5 h-3.5" /> Day
@@ -377,7 +377,7 @@ export function QuranReader() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${muted} hover:${text} hover:${accentBg} transition-all duration-150`}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center ${dim} hover:${text} hover:${accentBg} transition-all duration-150`}
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -392,18 +392,18 @@ export function QuranReader() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setMuted((v) => !v)}
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${muted} hover:${text} hover:${accentBg} transition-all duration-150`}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center ${dim} hover:${text} hover:${accentBg} transition-all duration-150`}
             >
               {muted ? <VolumeX className="w-4.5 h-4.5" /> : <Volume2 className="w-4.5 h-4.5" />}
             </button>
             <button
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${muted} hover:${text} hover:${accentBg} transition-all duration-150`}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center ${dim} hover:${text} hover:${accentBg} transition-all duration-150`}
             >
               <Bookmark className="w-4 h-4" />
             </button>
             <button
               onClick={() => setSettingsOpen((v) => !v)}
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${settingsOpen ? `${accent} ${accentBg}` : `${muted} hover:${text} hover:${accentBg}`} transition-all duration-150`}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center ${settingsOpen ? `${accent} ${accentBg}` : `${dim} hover:${text} hover:${accentBg}`} transition-all duration-150`}
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -419,15 +419,15 @@ export function QuranReader() {
         <div className="pt-10 pb-8 text-center">
           <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${accentBg} border ${accentBorder} mb-6`}>
             <span className={`text-xs font-semibold uppercase tracking-widest ${accent}`}>{currentSurah.revelation}</span>
-            <span className={`text-xs ${muted}`}>·</span>
-            <span className={`text-xs ${muted}`}>{currentSurah.verses} verses</span>
+            <span className={`text-xs ${dim}`}>·</span>
+            <span className={`text-xs ${dim}`}>{currentSurah.verses} verses</span>
           </div>
 
           <h1 className={`font-['Scheherazade_New'] text-7xl font-bold ${accent} mb-3 leading-tight`}>
             {currentSurah.arabic}
           </h1>
           <h2 className={`text-2xl font-['Playfair_Display'] font-semibold ${text} mb-1`}>{currentSurah.name}</h2>
-          <p className={`text-sm ${muted} mb-8`}>{currentSurah.meaning}</p>
+          <p className={`text-sm ${dim} mb-8`}>{currentSurah.meaning}</p>
 
           {/* Bismillah divider */}
           {currentSurah.id !== 1 && currentSurah.id !== 9 && (
@@ -435,7 +435,7 @@ export function QuranReader() {
               <p className={`font-['Scheherazade_New'] text-3xl ${text} text-center mb-1`}>
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </p>
-              <p className={`text-xs ${muted} text-center`}>In the name of Allah, the Entirely Merciful, the Especially Merciful</p>
+              <p className={`text-xs ${dim} text-center`}>In the name of Allah, the Entirely Merciful, the Especially Merciful</p>
             </div>
           )}
         </div>
@@ -472,14 +472,14 @@ export function QuranReader() {
                     <button
                       onClick={(e) => { e.stopPropagation(); toggleBookmark(verseNum); }}
                       className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
-                        isBookmarked ? "text-[#c9a84c] bg-[#c9a84c]/15" : `${muted} hover:${text}`
+                        isBookmarked ? "text-[#c9a84c] bg-[#c9a84c]/15" : `${dim} hover:${text}`
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" fill={isBookmarked ? "currentColor" : "none"} />
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center ${muted} hover:${text} transition-all`}
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center ${dim} hover:${text} transition-all`}
                     >
                       <Share2 className="w-3.5 h-3.5" />
                     </button>
@@ -507,7 +507,7 @@ export function QuranReader() {
 
                 {/* Transliteration */}
                 {showTransliteration && (
-                  <p className={`text-sm italic ${muted} text-center mb-3 font-['Lora']`}>
+                  <p className={`text-sm italic ${dim} text-center mb-3 font-['Lora']`}>
                     {verse.transliteration}
                   </p>
                 )}
@@ -516,7 +516,7 @@ export function QuranReader() {
                 {showTranslation && (
                   <div className={`border-t ${border} pt-4`}>
                     <p className={`text-base leading-relaxed ${text} font-['Lora']`}>
-                      <span className={`text-xs font-bold ${muted} mr-2 font-['Inter']`}>{verseNum}.</span>
+                      <span className={`text-xs font-bold ${dim} mr-2 font-['Inter']`}>{verseNum}.</span>
                       {verse.translation}
                     </p>
                   </div>
@@ -543,7 +543,7 @@ export function QuranReader() {
         <div className="max-w-4xl mx-auto flex items-center justify-between h-16 px-6">
           <button
             onClick={prevSurah}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl ${muted} hover:${text} hover:${accentBg} transition-all duration-150 text-sm font-medium`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl ${dim} hover:${text} hover:${accentBg} transition-all duration-150 text-sm font-medium`}
           >
             <ChevronLeft className="w-4 h-4" />
             Previous
@@ -552,12 +552,12 @@ export function QuranReader() {
           <div className={`flex items-center gap-3 px-5 py-2 rounded-xl ${accentBg} border ${accentBorder}`}>
             <span className={`text-sm font-semibold ${accent}`}>{currentSurah.name}</span>
             <div className={`w-1 h-1 rounded-full bg-[#c9a84c]/40`} />
-            <span className={`text-xs ${muted}`}>{currentSurah.id} / 114</span>
+            <span className={`text-xs ${dim}`}>{currentSurah.id} / 114</span>
           </div>
 
           <button
             onClick={nextSurah}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl ${muted} hover:${text} hover:${accentBg} transition-all duration-150 text-sm font-medium`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl ${dim} hover:${text} hover:${accentBg} transition-all duration-150 text-sm font-medium`}
           >
             Next
             <ChevronRight className="w-4 h-4" />
